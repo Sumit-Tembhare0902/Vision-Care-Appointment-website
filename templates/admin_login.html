@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — Vision Care{% endblock %}
+{% block content %}
+<div class="auth-page" style="background:linear-gradient(135deg,#0a0f1e 0%,#0d1b3e 60%,#1a2f5a 100%)">
+  <div class="auth-card" style="border-top:4px solid var(--gold)">
+    <div class="auth-logo">
+      <div class="brand-icon"><i class="fas fa-shield-alt"></i></div>
+      Admin<strong>Panel</strong>
+    </div>
+    <h2>Secure Admin Login</h2>
+    <p>This area is restricted to authorized personnel only.</p>
+    <form method="POST">
+      <div class="form-group">
+        <label>Username <span>*</span></label>
+        <div class="input-group">
+          <i class="fas fa-user-shield input-icon"></i>
+          <input type="text" name="username" class="form-control" placeholder="Admin username" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password <span>*</span></label>
+        <div class="input-group">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" name="password" class="form-control" placeholder="••••••••" required/>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary w-full" style="justify-content:center;border-radius:10px;padding:.8rem">
+        <i class="fas fa-sign-in-alt"></i> Access Admin Panel
+      </button>
+    </form>
+    <div class="auth-footer">
+      <p style="font-size:.8rem;color:var(--muted)">Default: username <code>admin</code> / password <code>admin123</code></p>
+    </div>
+    <div class="auth-footer mt-1">
+      <a href="/" style="color:var(--muted);font-size:.8rem"><i class="fas fa-arrow-left"></i> Back to Website</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

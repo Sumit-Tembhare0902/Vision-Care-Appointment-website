@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Manage Appointments — Vision Care Admin{% endblock %}
+{% block content %}
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" style="background:linear-gradient(135deg,var(--gold),var(--gold-2))"><i class="fas fa-shield-alt" style="font-size:1.4rem"></i></div>
+      <div class="sidebar-name">{{ session.admin_name }}</div>
+      <div class="sidebar-role">Administrator</div>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="/admin/dashboard"><span class="icon"><i class="fas fa-th-large"></i></span> Dashboard</a></li>
+      <li><a href="/admin/appointments" class="active"><span class="icon"><i class="fas fa-calendar-alt"></i></span> Manage Appointments</a></li>
+      <li class="divider"></li>
+      <li><a href="/"><span class="icon"><i class="fas fa-globe"></i></span> View Website</a></li>
+      <li><a href="/admin/logout"><span class="icon"><i class="fas fa-sign-out-alt"></i></span> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Manage Appointments</h1>
+      <p>Accept, reject or delete patient appointment requests.</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="table-card mb-3" style="padding:1.2rem 1.5rem">
+      <form method="GET" class="search-bar">
+        <div class="input-group" style="flex:1">
+          <i class="fas fa-search input-icon"></i>
+          <input type="text" name="q" class="form-control" placeholder="Search by name, email, or phone..." value="{{ query }}"/>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        {% if query %}<a href="/admin/appointments" class="btn btn-sm" style="background:var(--off);color:var(--navy)">Clear</a>{% endif %}
+      </form>
+    </div>
+
+    <div class="table-card">
+      <div class="table-header">
+        <h3><i class="fas fa-calendar-alt text-gold"></i> All Appointments
+          {% if query %}<span style="font-size:.8rem;color:var(--muted);font-weight:400"> — results for "{{ query }}"</span>{% endif %}
+        </h3>
+        <span style="color:var(--muted);font-size:.85rem">{{ appointments|length }} record(s)</span>
+      </div>
+      {% if appointments %}
+      <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Patient</th><th>Email</th><th>Phone</th><th>Doctor</th><th>Date</th><th>Time</th><th>Message</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for apt in appointments %}
+          <tr>
+            <td style="color:var(--muted);font-size:.8rem">#{{ apt.id }}</td>
+            <td><strong>{{ apt.name }}</strong></td>
+            <td style="font-size:.83rem">{{ apt.email }}</td>
+            <td style="font-size:.83rem">{{ apt.phone }}</td>
+            <td style="font-size:.83rem">{{ apt.doctor_name }}</td>
+            <td>{{ apt.appointment_date }}</td>
+            <td>{{ apt.appointment_time }}</td>
+            <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem;color:var(--muted)" title="{{ apt.message }}">{{ apt.message or '—' }}</td>
+            <td>
+              <span class="badge badge-{{ apt.status.lower() }}">
+                <i class="fas fa-{% if apt.status=='Pending' %}clock{% elif apt.status=='Accepted' %}check{% else %}times{% endif %}"></i>
+                {{ apt.status }}
+              </span>
+            </td>
+            <td>
+              <div class="action-btns">
+                {% if apt.status == 'Pending' %}
+                <a href="/admin/appointment/{{ apt.id }}/accept" class="btn btn-teal btn-sm" title="Accept"><i class="fas fa-check"></i> Accept</a>
+                <a href="/admin/appointment/{{ apt.id }}/reject" class="btn btn-sm" style="background:var(--warning);color:#fff" title="Reject"><i class="fas fa-times"></i> Reject</a>
+                {% else %}
+                <span style="font-size:.78rem;color:var(--muted)">{{ apt.status }}</span>
+                {% endif %}
+                <a href="/admin/appointment/{{ apt.id }}/delete" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Permanently delete appointment #{{ apt.id }}?')" title="Delete"><i class="fas fa-trash"></i></a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="fas fa-search"></i>
+        <h4>No appointments found</h4>
+        <p>{% if query %}No results match your search.{% else %}No appointments have been booked yet.{% endif %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}About Us — Vision Care{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <h1>About Vision Care</h1>
+  <p>Dedicated to your eye health since 2010.</p>
+  <div class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:var(--gold-2)">About</span></div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:4rem">
+      <div>
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Precision Vision Care<br/>For Every Patient</h2>
+        <p class="text-muted" style="margin:1rem 0">Founded in 2010, VisionCare has grown from a small practice into a full-service ophthalmology clinic serving over 15,000 patients annually. Our philosophy is simple: every patient deserves personalized, compassionate, evidence-based eye care.</p>
+        <p class="text-muted" style="margin-bottom:1.5rem">We invest heavily in advanced diagnostic technology and continuing education so our team can offer the most effective treatments available — from routine exams to complex surgical procedures.</p>
+        <a href="/appointment" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Book Consultation</a>
+      </div>
+      <div style="background:var(--off);border-radius:20px;padding:3rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+        {% for item in [
+          ('14+','Years of Excellence'),('15K+','Patients Treated'),
+          ('12','Expert Doctors'),('98%','Satisfaction Rate')
+        ] %}
+        <div style="text-align:center;background:var(--white);border-radius:14px;padding:1.5rem;box-shadow:0 4px 20px rgba(13,27,62,.08)">
+          <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:var(--navy)">{{ item[0] }}</div>
+          <div style="font-size:.82rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px">{{ item[1] }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Our Team</div>
+      <h2 class="section-title">Meet Our Specialists</h2>
+    </div>
+    <div class="grid-3">
+      {% for doc in [
+        ('Dr. Tarun Namdeo','General Ophthalmology','15 years of experience in comprehensive eye care and vision correction.'),
+        ('Dr. Sanket Deshpande','Retina Specialist','Pioneer in minimally invasive retinal surgery and macular degeneration treatment.'),
+        ('Dr. Aditya Lavhale','Pediatric Eye Care','Compassionate care for children\'s eye health and developmental vision issues.'),
+        ('Dr. Robert Evans','LASIK & Refractive','Expert in laser vision correction with over 8,000 successful procedures.'),
+        ('Dr. Lisa Nguyen','Glaucoma Specialist','Leading expert in early glaucoma detection and pressure management.'),
+        ('Dr. Ahmed Hassan','Cornea Specialist','Specializes in corneal diseases, transplants, and dry eye treatment.'),
+      ] %}
+      <div class="card team-card" style="padding:2.5rem 2rem">
+        <div class="team-avatar">{{ doc[0].split()[1][0] }}</div>
+        <h4>{{ doc[0] }}</h4>
+        <span>{{ doc[1] }}</span>
+        <p>{{ doc[2] }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

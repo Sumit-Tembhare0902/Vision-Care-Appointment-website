@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Services — Vision Care{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <h1>Our Services</h1>
+  <p>Comprehensive eye care services for every stage of life.</p>
+  <div class="breadcrumb"><a href="/">Home</a><span>/</span><span style="color:var(--gold-2)">Services</span></div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Expert Eye Care Services</h2>
+      <p class="section-sub">From routine exams to advanced procedures, our board-certified specialists provide exceptional care.</p>
+    </div>
+
+    {% set services = [
+      ('fas fa-search','Comprehensive Eye Exam','Annual eye health evaluation covering visual acuity, intraocular pressure, eye alignment, and overall ocular health.','From $120'),
+      ('fas fa-glasses','Vision Testing & Correction','Precise refraction testing to determine your exact prescription for glasses or contact lenses.','From $80'),
+      ('fas fa-microscope','Retina Evaluation','Advanced imaging including OCT scans to diagnose macular degeneration, diabetic retinopathy, and retinal detachment.','From $200'),
+      ('fas fa-child','Pediatric Eye Care','Specialized vision assessments for children from infancy through adolescence, including amblyopia and strabismus treatment.','From $95'),
+      ('fas fa-bolt','LASIK Consultation','Comprehensive screening to evaluate your candidacy for laser vision correction, including corneal mapping and wavefront analysis.','Free Consultation'),
+      ('fas fa-shield-alt','Glaucoma Management','IOP monitoring, visual field testing, and personalized treatment plans to prevent progression of glaucoma.','From $150'),
+      ('fas fa-eye','Cataract Surgery','State-of-the-art phacoemulsification cataract surgery with premium IOL implantation for clear, comfortable vision.','Custom Quote'),
+      ('fas fa-tint','Dry Eye Treatment','Comprehensive dry eye evaluation and tailored treatment plans including LipiFlow, punctal plugs, and prescription drops.','From $110'),
+      ('fas fa-users','Contact Lens Fitting','Expert fitting for soft, rigid, toric, multifocal, and specialty lenses including scleral lenses for irregular corneas.','From $85'),
+    ] %}
+
+    <div class="grid-3">
+      {% for s in services %}
+      <div class="card service-card fade-up">
+        <div class="service-icon"><i class="{{ s[0] }}"></i></div>
+        <h3>{{ s[1] }}</h3>
+        <p style="margin-bottom:1.2rem">{{ s[2] }}</p>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="color:var(--gold);font-weight:700;font-size:.88rem">{{ s[3] }}</span>
+          <a href="/appointment" style="font-size:.82rem;color:var(--navy);font-weight:600;text-decoration:none">Book →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container text-center">
+    <h2 class="section-title">Not Sure Which Service You Need?</h2>
+    <p style="color:rgba(255,255,255,.65);margin:1rem auto 2rem;max-width:500px">Book a general consultation and our specialists will guide you to the right care.</p>
+    <a href="/appointment" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Book a Consultation</a>
+  </div>
+</section>
+{% endblock %}

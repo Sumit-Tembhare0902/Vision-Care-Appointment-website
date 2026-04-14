@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment — Vision Care{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <h1>Book an Appointment</h1>
+  <p>Fill in the form below and our team will confirm your appointment shortly.</p>
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><span style="color:var(--gold-2)">Book Appointment</span>
+  </div>
+</div>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="form-card">
+      <h2 class="form-title"><i class="fas fa-calendar-plus text-gold"></i> Appointment Details</h2>
+      <p class="form-sub">All fields marked with <span style="color:var(--danger)">*</span> are required.</p>
+
+      <form method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name <span>*</span></label>
+            <div class="input-group">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" name="name" class="form-control" placeholder="Your full name" required value="{{ session.user_name }}"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address <span>*</span></label>
+            <div class="input-group">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" name="email" class="form-control" placeholder="your@email.com" required/>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number <span>*</span></label>
+            <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              <input type="tel" name="phone" class="form-control" placeholder="+1 (555) 000-0000" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Select Doctor <span>*</span></label>
+            <div class="input-group">
+              <i class="fas fa-user-md input-icon"></i>
+              <select name="doctor_name" class="form-control" required>
+                <option value="">-- Choose a Doctor --</option>
+                <option>Dr. Sarah Mitchell – General Ophthalmology</option>
+                <option>Dr. James Chen – Retina Specialist</option>
+                <option>Dr. Priya Sharma – Pediatric Eye Care</option>
+                <option>Dr. Robert Evans – LASIK & Refractive</option>
+                <option>Dr. Lisa Nguyen – Glaucoma Specialist</option>
+                <option>Dr. Ahmed Hassan – Cornea Specialist</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Appointment Date <span>*</span></label>
+            <div class="input-group">
+              <i class="fas fa-calendar input-icon"></i>
+              <input type="date" name="appointment_date" class="form-control" required
+                     min="{{ now().strftime('%Y-%m-%d') if now else '' }}"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Preferred Time <span>*</span></label>
+            <div class="input-group">
+              <i class="fas fa-clock input-icon"></i>
+              <select name="appointment_time" class="form-control" required>
+                <option value="">-- Select Time --</option>
+                {% for t in ['9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM',
+                             '12:00 PM','12:30 PM','2:00 PM','2:30 PM','3:00 PM','3:30 PM',
+                             '4:00 PM','4:30 PM','5:00 PM','5:30 PM'] %}
+                <option>{{ t }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Describe Your Problem / Symptoms</label>
+          <textarea name="message" class="form-control" placeholder="Please describe any symptoms, concerns, or reason for your visit..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full" style="justify-content:center;border-radius:10px;padding:.9rem;font-size:1rem">
+          <i class="fas fa-paper-plane"></i> Submit Appointment Request
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Set min date to today
+const dateInput = document.querySelector('input[name="appointment_date"]');
+if (dateInput) {
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+}
+</script>
+{% endblock %}

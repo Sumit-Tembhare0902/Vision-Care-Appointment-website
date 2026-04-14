@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/main.js"></script>
+</head>
+<body>
+  {% extends "base.html" %}
+{% block title %}Admin Dashboard — Vision Care{% endblock %}
+{% block content %}
+<div class="dashboard-layout">
+  <!-- ADMIN SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" style="background:linear-gradient(135deg,var(--gold),var(--gold-2))"><i class="fas fa-shield-alt" style="font-size:1.4rem"></i></div>
+      <div class="sidebar-name">{{ session.admin_name }}</div>
+      <div class="sidebar-role">Administrator</div>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="/admin/dashboard" class="active"><span class="icon"><i class="fas fa-th-large"></i></span> Dashboard</a></li>
+      <li><a href="/admin/appointments"><span class="icon"><i class="fas fa-calendar-alt"></i></span> Manage Appointments</a></li>
+      <li class="divider"></li>
+      <li><a href="/"><span class="icon"><i class="fas fa-globe"></i></span> View Website</a></li>
+      <li><a href="/admin/logout"><span class="icon"><i class="fas fa-sign-out-alt"></i></span> Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Admin Dashboard</h1>
+      <p>Overview of all appointments and system statistics.</p>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="grid-4 mb-4">
+      <div class="stat-card stat-total">
+        <div class="icon"><i class="fas fa-calendar"></i></div>
+        <div><div class="value">{{ stats.total }}</div><div class="label">Total</div></div>
+      </div>
+      <div class="stat-card stat-pending">
+        <div class="icon"><i class="fas fa-clock"></i></div>
+        <div><div class="value">{{ stats.pending }}</div><div class="label">Pending</div></div>
+      </div>
+      <div class="stat-card stat-accepted">
+        <div class="icon"><i class="fas fa-check-circle"></i></div>
+        <div><div class="value">{{ stats.accepted }}</div><div class="label">Accepted</div></div>
+      </div>
+      <div class="stat-card stat-rejected">
+        <div class="icon"><i class="fas fa-times-circle"></i></div>
+        <div><div class="value">{{ stats.rejected }}</div><div class="label">Rejected</div></div>
+      </div>
+    </div>
+
+    <!-- RECENT TABLE -->
+    <div class="table-card">
+      <div class="table-header">
+        <h3><i class="fas fa-calendar-check text-gold"></i> Recent Appointments</h3>
+        <a href="/admin/appointments" class="btn btn-teal btn-sm">View All</a>
+      </div>
+      {% if appointments %}
+      <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Patient</th><th>Email</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for apt in appointments[:8] %}
+          <tr>
+            <td style="color:var(--muted);font-size:.8rem">#{{ apt.id }}</td>
+            <td><strong>{{ apt.name }}</strong><br/><span style="color:var(--muted);font-size:.78rem">{{ apt.phone }}</span></td>
+            <td style="font-size:.85rem">{{ apt.email }}</td>
+            <td style="font-size:.85rem">{{ apt.doctor_name }}</td>
+            <td>{{ apt.appointment_date }}</td>
+            <td>{{ apt.appointment_time }}</td>
+            <td>
+              <span class="badge badge-{{ apt.status.lower() }}">
+                <i class="fas fa-{% if apt.status=='Pending' %}clock{% elif apt.status=='Accepted' %}check{% else %}times{% endif %}"></i>
+                {{ apt.status }}
+              </span>
+            </td>
+            <td>
+              <div class="action-btns">
+                {% if apt.status == 'Pending' %}
+                <a href="/admin/appointment/{{ apt.id }}/accept" class="btn btn-teal btn-sm" title="Accept"><i class="fas fa-check"></i></a>
+                <a href="/admin/appointment/{{ apt.id }}/reject" class="btn btn-sm" style="background:var(--warning);color:#fff" title="Reject"><i class="fas fa-times"></i></a>
+                {% endif %}
+                <a href="/admin/appointment/{{ apt.id }}/delete" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete this appointment?')" title="Delete"><i class="fas fa-trash"></i></a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="fas fa-calendar-times"></i>
+        <h4>No appointments yet</h4>
+        <p>Appointments will appear here once patients start booking.</p>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+</body>
+</html>

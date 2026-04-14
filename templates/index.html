@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    {% extends "base.html" %}
+{% block title %}Vision Care — Expert Eye Care{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-orbit"></div>
+  <div class="hero-orbit-2"></div>
+  <i class="fas fa-eye hero-eye-icon"></i>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-certificate"></i> Trusted Since 2010</div>
+    <h1>See the World<br/><span>Clearly Again</span></h1>
+    <p>Experience world-class eye care from our team of board-certified ophthalmologists dedicated to preserving and enhancing your vision.</p>
+    <div class="hero-btns">
+      <a href="/appointment" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
+      <a href="/services" class="btn btn-outline"><i class="fas fa-eye"></i> Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num" data-count="15000">0</div>
+      <div class="stat-label">Patients Treated</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="12">0</div>
+      <div class="stat-label">Specialist Doctors</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="14">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="98">0</div>
+      <div class="stat-label">% Satisfaction Rate</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Comprehensive Eye Care<br/>Services</h2>
+      <p class="section-sub">From routine checkups to advanced surgical procedures, we offer the full spectrum of eye care.</p>
+    </div>
+    <div class="grid-3" data-stagger>
+      <div class="card service-card fade-up">
+        <div class="service-icon"><i class="fas fa-search"></i></div>
+        <h3>Comprehensive Eye Exam</h3>
+        <p>Thorough evaluation of your overall eye health, vision clarity, and detection of any conditions.</p>
+      </div>
+      <div class="card service-card fade-up">
+        <div class="service-icon"><i class="fas fa-glasses"></i></div>
+        <h3>Vision Testing & Correction</h3>
+        <p>Precise refraction testing and prescriptions for glasses or contact lenses tailored to you.</p>
+      </div>
+      <div class="card service-card fade-up">
+        <div class="service-icon"><i class="fas fa-microscope"></i></div>
+        <h3>Retina Evaluation</h3>
+        <p>Advanced imaging and diagnosis of retinal diseases including macular degeneration and diabetic retinopathy.</p>
+      </div>
+      <div class="card service-card fade-up">
+        <div class="service-icon"><i class="fas fa-child"></i></div>
+        <h3>Pediatric Eye Care</h3>
+        <p>Specialized care for children's vision development, amblyopia, strabismus, and more.</p>
+      </div>
+      <div class="card service-card fade-up">
+        <div class="service-icon"><i class="fas fa-bolt"></i></div>
+        <h3>LASIK Consultation</h3>
+        <p>Evaluate your candidacy for laser vision correction and explore your options for life without glasses.</p>
+      </div>
+      <div class="card service-card fade-up">
+        <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Glaucoma Management</h3>
+        <p>Early detection, monitoring, and treatment of glaucoma to prevent irreversible vision loss.</p>
+      </div>
+    </div>
+    <div class="text-center mt-3">
+      <a href="/services" class="btn btn-primary">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section-dark">
+  <div class="container text-center">
+    <div class="section-label" style="color:var(--gold-2)">Ready to See Better?</div>
+    <h2 class="section-title" style="color:#fff;margin-bottom:1.2rem">Book Your Appointment Today</h2>
+    <p style="color:rgba(255,255,255,.65);max-width:500px;margin:0 auto 2.5rem;">Our expert team is ready to help you achieve optimal vision. Flexible scheduling available six days a week.</p>
+    <a href="/appointment" class="btn btn-primary" style="font-size:1rem;padding:.9rem 2.5rem">
+      <i class="fas fa-calendar-check"></i> Schedule Now
+    </a>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:4rem">
+      <div>
+        <div class="section-label">Why Vision Care?</div>
+        <h2 class="section-title">Exceptional Care,<br/>Every Visit</h2>
+        <p class="text-muted" style="margin:1rem 0 2rem">We combine cutting-edge technology with compassionate care to deliver outcomes that truly matter to our patients.</p>
+        <div style="display:flex;flex-direction:column;gap:1.2rem">
+          {% for item in [
+            ('fas fa-award','Board-Certified Specialists','Our doctors are certified by leading ophthalmology boards and stay current with the latest advances.'),
+            ('fas fa-microscope','State-of-the-Art Equipment','We invest in the latest diagnostic and treatment technology for accurate, comfortable care.'),
+            ('fas fa-clock','Same-Day Appointments','We know your time is valuable. We work hard to see urgent cases the same day.'),
+            ('fas fa-heart','Patient-First Approach','Your comfort, understanding, and long-term health are at the center of every decision we make.'),
+          ] %}
+          <div style="display:flex;gap:1rem;align-items:flex-start">
+            <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy-3));display:grid;place-items:center;flex-shrink:0;color:var(--gold)"><i class="{{ item[0] }}"></i></div>
+            <div>
+              <h4 style="color:var(--navy);font-weight:700;margin-bottom:.2rem">{{ item[1] }}</h4>
+              <p style="color:var(--muted);font-size:.9rem">{{ item[2] }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div>
+        <div style="background:linear-gradient(135deg,var(--navy),var(--navy-3));border-radius:24px;padding:3rem;text-align:center;color:#fff">
+          <i class="fas fa-eye" style="font-size:5rem;color:var(--gold);opacity:.3;display:block;margin-bottom:1.5rem"></i>
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:.8rem">Start Your Journey to Better Vision</h3>
+          <p style="color:rgba(255,255,255,.6);margin-bottom:1.5rem;font-size:.92rem">Join over 15,000 patients who trust VisionCare for all their eye health needs.</p>
+          <a href="/register" class="btn btn-primary w-full" style="justify-content:center">Create Free Account</a>
+          <p style="margin-top:1rem;font-size:.82rem;color:rgba(255,255,255,.4)">Already have an account? <a href="/login" style="color:var(--gold-2)">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+</body>
+</html>
